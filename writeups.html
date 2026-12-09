@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Writeups | 0xOGH — Offensive Security</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200 min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- NAVIGATION HEADER                                                     -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#090d16]/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-mono font-bold group-hover:bg-emerald-500/20 transition">
+            &gt;_
+          </div>
+          <div>
+            <span class="font-mono font-bold text-slate-100 tracking-tight text-base sm:text-lg">0xOGH</span>
+            <span class="hidden md:inline-block text-xs font-mono text-emerald-400 ml-2 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20">
+              root@0xOGH:~#
+            </span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+          <a href="index.html#skills" class="hover:text-emerald-400 transition">Skills &amp; Arsenal</a>
+          <a href="index.html#experience" class="hover:text-emerald-400 transition">Experience</a>
+          <a href="writeups.html" class="text-emerald-400 font-semibold transition flex items-center gap-1.5">
+            Writeups
+            <span id="nav-writeup-count" class="text-[11px] font-mono px-1.5 py-0.2 bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 rounded-md">0</span>
+          </a>
+          <a href="index.html#blog" class="hover:text-cyan-400 transition flex items-center gap-1.5">
+            Blog &amp; Research
+            <span id="nav-blog-count" class="text-[11px] font-mono px-1.5 py-0.2 bg-slate-800 text-cyan-400 rounded-md">0</span>
+          </a>
+          <a href="index.html#contact" class="hover:text-emerald-400 transition">Contact</a>
+        </nav>
+
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800 border border-slate-800" aria-label="Toggle Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-800/80 space-y-2">
+        <a href="index.html#skills" class="block px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800">Skills &amp; Arsenal</a>
+        <a href="index.html#experience" class="block px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800">Experience</a>
+        <a href="writeups.html" class="block px-3 py-2 rounded-lg text-sm text-emerald-400 font-semibold bg-slate-900">CTF &amp; Lab Writeups</a>
+        <a href="index.html#blog" class="block px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800">Security Blog</a>
+        <a href="index.html#contact" class="block px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800">Contact &amp; Socials</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- DEDICATED WRITEUPS REPOSITORY                                         -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Breadcrumb & Header -->
+      <div class="mb-8">
+        <a href="index.html" class="inline-flex items-center gap-1.5 text-xs font-mono text-slate-400 hover:text-emerald-400 transition mb-4">
+          <span>&larr; Back to Home</span>
+        </a>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-emerald-400">// Weekly Exploitation Logs</span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">CTF &amp; Lab Writeups</h1>
+            <p class="text-sm text-slate-400 mt-1.5">Structured walkthroughs categorized by platform, attack vector, and difficulty. Select any machine to open its full writeup page.</p>
+          </div>
+          <span id="writeups-showing-count" class="text-xs font-mono text-slate-400 bg-slate-900/90 border border-slate-800 px-3 py-1.5 rounded-lg self-start md:self-auto">
+            Showing 0 writeups
+          </span>
+        </div>
+      </div>
+
+      <!-- Platform Filter Tabs + Search & Difficulty Bar -->
+      <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4 mb-8">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+
+          <!-- Platform Filter Pills (Hack The Box & TryHackMe) -->
+          <div class="flex flex-wrap items-center gap-2" id="platform-tabs">
+            <button onclick="setPlatformFilter('All')" data-platform="All" class="platform-tab px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold bg-emerald-500 text-slate-950 transition">
+              All Platforms
+            </button>
+            <button onclick="setPlatformFilter('Hack The Box')" data-platform="Hack The Box" class="platform-tab px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-950 text-slate-300 border border-slate-800 hover:border-lime-500/50 transition">
+              Hack The Box
+            </button>
+            <button onclick="setPlatformFilter('TryHackMe')" data-platform="TryHackMe" class="platform-tab px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-950 text-slate-300 border border-slate-800 hover:border-rose-500/50 transition">
+              TryHackMe
+            </button>
+          </div>
+
+          <!-- Search Input & Difficulty Select -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <div class="relative">
+              <svg class="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              <input
+                type="text"
+                id="writeup-search"
+                oninput="renderWriteups()"
+                placeholder="Search machine, CVE, tag (e.g. AD, LFI)..."
+                class="w-full sm:w-64 pl-9 pr-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+              />
+            </div>
+
+            <select
+              id="difficulty-filter"
+              onchange="renderWriteups()"
+              class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono text-slate-300 focus:outline-none focus:border-emerald-500"
+            >
+              <option value="All">Difficulty: All</option>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+              <option value="Insane">Insane</option>
+            </select>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Writeups Grid Container -->
+      <div id="writeups-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Dynamically rendered writeup cards -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="writeups-empty" class="hidden text-center py-14 rounded-2xl border border-dashed border-slate-800 bg-slate-900/30">
+        <p class="font-mono text-sm text-slate-400">No writeups match your current filter criteria.</p>
+        <button onclick="resetWriteupFilters()" class="mt-3 px-4 py-2 rounded-lg text-xs font-mono bg-slate-800 text-emerald-400 hover:bg-slate-700 transition">
+          Reset Filters
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-slate-800/80 py-8 bg-[#070a11]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-mono">
+      <div>
+        &copy; <span id="year"></span> 0xOGH. Built for Offensive Security &amp; Research.
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="hover:text-emerald-400 transition">Home</a>
+        <span>|</span>
+        <a href="index.html#contact" class="hover:text-cyan-400 transition">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
