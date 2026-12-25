@@ -111,6 +111,19 @@ const EDUCATION_DATA = {
 // -------------------------------------------------------------------------
 const WRITEUPS_DATA = [
   {
+    id: 'htb-spindle',
+    platform: 'Hack The Box',
+    difficulty: 'Easy',
+    os: 'Linux',
+    title: 'HTB: Spindle — Langflow RCE, Meterpreter Pivoting, LiteLLM CVE-2026-40217 & Root .so Injection',
+    date: '2026-12-25',
+    readTime: '11 min read',
+    tags: ['Linux', 'Langflow', 'Meterpreter', 'LiteLLM', 'CVE-2026-40217', 'PrivEsc'],
+    summary:
+      'Exploiting Langflow 1.10.0 RCE for an initial foothold, pivoting via Meterpreter SOCKS/portfwd to reach internal LiteLLM (CVE-2026-40217), and escalating to root via spindle-model-loader custom_ops .so injection.',
+    url: 'writeups/spindle.html'
+  },
+  {
     id: 'htb-bedside',
     platform: 'Hack The Box',
     difficulty: 'Medium',
@@ -152,7 +165,7 @@ const WRITEUPS_DATA = [
   {
     id: 'htb-enigma',
     platform: 'Hack The Box',
-    difficulty: 'Medium',
+    difficulty: 'Easy',
     os: 'Linux',
     title: 'HTB: Enigma — CVE-2025-69212 & CVE-2026-27626 Exploitation to Root',
     date: '2026-12-04',
@@ -165,7 +178,7 @@ const WRITEUPS_DATA = [
   {
     id: 'htb-cohort',
     platform: 'Hack The Box',
-    difficulty: 'Medium',
+    difficulty: 'Easy',
     os: 'Linux',
     title: 'HTB: Cohort — SSRF to Internal Marimo CVE-2026-41651 & Pack2TheRoot PrivEsc',
     date: '2026-12-04',
@@ -178,7 +191,7 @@ const WRITEUPS_DATA = [
   {
     id: 'htb-management',
     platform: 'Hack The Box',
-    difficulty: 'Medium',
+    difficulty: 'Easy',
     os: 'Linux',
     title: 'HTB: Management — Enumeration, CVE-2026-33439 Foothold & Root Escalation',
     date: '2026-12-04',
